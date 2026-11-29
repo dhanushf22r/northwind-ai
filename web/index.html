@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Northwind · Support tickets</title>
+    <style>
+      body {
+        font-family: system-ui;
+        margin: 2rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #ddd;
+        padding: 6px;
+        text-align: left;
+      }
+      .high {
+        color: #c00;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Northwind support tickets</h1>
+    <p id="status">Loading…</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Ticket</th>
+          <th>Customer</th>
+          <th>Order</th>
+          <th>Complaint</th>
+          <th>Urgency</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <script type="module">
+      import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+      const SUPABASE_URL = "https://wdzqattnweqzqjtyvsnt.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY =
+        "sb_publishable_Yefvq30-upRgRudT5HRaVw_UEgxG9aP"; // safe: RLS is read-only
+      const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+      const { data, error } = await supabase
+        .from("tickets")
+        .select("ticket_id, customer, order_id, complaint, urgency")
+        .order("ticket_id")
+        .limit(50);
+
+      const status = document.getElementById("status");
+      if (error) {
+        status.textContent = "Error: " + error.message;
+        throw error;
+      }
+      status.textContent = `Showing ${data.length} tickets`;
+
+      const tbody = document.getElementById("rows");
+      for (const t of data) {
+        const tr = document.createElement("tr");
+        for (const field of [
+          "ticket_id",
+          "customer",
+          "order_id",
+          "complaint",
+          "urgency",
+        ]) {
+          const td = document.createElement("td");
+          td.textContent = t[field];
+          if (field === "urgency" && t.urgency === "high")
+            td.className = "high";
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+    </script>
+  </body>
+</html>
