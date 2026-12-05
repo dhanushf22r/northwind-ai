@@ -19,7 +19,7 @@
 - **Fixed 14-day shift rotation** from Mon 16 Nov (2 on, 2 off, 3 on, 2 off, 2 on, 3 off), marked "Workday" in Google Calendar. **No study on Workdays.**
 - **Study weeks run Wed–Tue.** Split weeks (W2, 4 … 30, S1, S3) are off Wed, Thu, Mon, Tue; block weeks (W3, 5 … 31, S2, W32) are off Fri, Sat, Sun.
 - **Re-plan (29 Nov):** Week 1 closed Sun 29 Nov instead of 15 Nov, and the 18–24 Nov Week 2 slot wasn't used, so the plan moves **+2 weeks**. **W2: Wed 2 – Tue 8 Dec** (off Wed 2, Thu 3, Mon 7, Tue 8). **W3: Wed 9 – Tue 15 Dec** (off Fri 11 – Sun 13).
-- **Proposed rank targets** (confirm at the W2 debrief): Junior FDE 29 Dec · FDE 2 Feb · Senior FDE 20 Apr · Lead FDE 29 Jun · Principal (board panel) 27 Jul 2027. Jira due dates not yet shifted.
+- **Rank targets (29 Nov):** Junior FDE 29 Dec · FDE 2 Feb · Senior FDE 20 Apr · Lead FDE 29 Jun · Principal (board panel) 27 Jul 2027. Jira due dates shifted +1 week on 29 Nov to match (Jira was already 1 week later than the old log plan).
 - Vacation 30 Oct – 14 Nov 2026: done (KAN-50 closed).
 - Claude builds each week's Google Calendar blocks on off days only. I flag shift swaps or overtime at the end-of-week debrief.
 
